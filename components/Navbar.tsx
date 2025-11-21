@@ -25,9 +25,6 @@ const Navbar: React.FC = () => {
     e.preventDefault();
     const element = document.querySelector(href);
     if (element) {
-      // With Lenis, native scrollIntoView might need help or standard behavior works if Lenis is configured right.
-      // Standard scrollIntoView is usually hijacked by Lenis nicely, but 'smooth' behavior might conflict slightly.
-      // We'll try standard first.
       element.scrollIntoView({ behavior: 'smooth' });
       setIsMobileMenuOpen(false);
     }
@@ -35,9 +32,9 @@ const Navbar: React.FC = () => {
 
   return (
     <nav
-      className={`fixed w-full z-50 transition-all duration-700 ${
+      className={`fixed w-full z-50 transition-all duration-500 ${
         isScrolled
-          ? 'bg-royal-900/90 backdrop-blur-xl border-b border-white/5 py-4'
+          ? 'bg-royal-900/80 backdrop-blur-md border-b border-white/5 py-4'
           : 'bg-transparent py-6'
       }`}
     >

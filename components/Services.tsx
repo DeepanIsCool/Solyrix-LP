@@ -43,8 +43,7 @@ const Services: React.FC = () => {
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.5 }}
-            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
             className="text-4xl md:text-5xl font-bold font-serif mb-4"
           >
             Beyond Traditional <span className="text-gold-500">Automation</span>
@@ -52,8 +51,8 @@ const Services: React.FC = () => {
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.5 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
             className="text-gray-400 max-w-2xl mx-auto text-lg"
           >
             Solyrix isn't just a chatbot. It's a comprehensive growth engine designed to maximize every customer interaction.
@@ -66,8 +65,8 @@ const Services: React.FC = () => {
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, margin: "-50px" }} 
-              transition={{ duration: 0.5, delay: index * 0.05, ease: "easeOut" }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: index * 0.1 }}
               whileHover={{ y: -10 }}
               className="group relative p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-gold-500/50 transition-all duration-300 hover:bg-white/[0.07]"
             >

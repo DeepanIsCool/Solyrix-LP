@@ -1,23 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Scene3D from './Scene3D';
 import { motion } from 'framer-motion';
 import { ArrowRight, Zap } from 'lucide-react';
 
-const Hero: React.FC = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+interface HeroProps {
+  mousePosition: { x: number; y: number };
+}
 
-  useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      setMousePosition({
-        x: (event.clientX / window.innerWidth) * 2 - 1,
-        y: -(event.clientY / window.innerHeight) * 2 + 1,
-      });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
+const Hero: React.FC<HeroProps> = ({ mousePosition }) => {
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* 3D Background */}
@@ -44,7 +34,7 @@ const Hero: React.FC = () => {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight font-serif text-white mb-8 drop-shadow-2xl leading-[1.1] py-4 px-4"
+          className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight font-serif text-white mb-8 drop-shadow-2xl leading-[1.1] py-2"
         >
           Turn Every Interaction<br className="hidden md:block" />
           Into <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-gold-500 to-gold-700">Revenue.</span>

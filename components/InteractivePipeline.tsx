@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ShoppingCart, Brain, Send, CheckCircle2 } from 'lucide-react';
+import { ShoppingCart, Brain, Send, CheckCircle2, ArrowRight, ChevronRight } from 'lucide-react';
 
 const steps = [
   {
@@ -151,16 +151,10 @@ const InteractivePipeline: React.FC = () => {
                     </div>
                   </motion.div>
                   
-                  {/* Animated Flow Arrow for Desktop */}
+                  {/* Arrow Indicator for Desktop */}
                   {index !== steps.length - 1 && (
-                    <div className="hidden md:flex absolute top-1/2 -right-4 -translate-y-1/2 z-20 items-center justify-center w-8 h-8">
-                        <motion.div
-                          animate={{ x: [0, 5, 0], opacity: [0.5, 1, 0.5] }}
-                          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                          className="filter drop-shadow-[0_0_5px_rgba(245,158,11,0.5)]"
-                        >
-                           <div className="w-0 h-0 border-t-[6px] border-t-transparent border-l-[10px] border-l-gold-500 border-b-[6px] border-b-transparent" />
-                        </motion.div>
+                    <div className="hidden md:block absolute top-1/2 -right-4 -translate-y-1/2 z-20 text-gray-700">
+                        <ChevronRight />
                     </div>
                   )}
                 </div>

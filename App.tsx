@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
@@ -21,39 +21,19 @@ const App: React.FC = () => {
     restDelta: 0.001
   });
   
-  // Initialize Lenis Smooth Scroll
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+  // Global mouse tracking for subtle parallax effects across components
   useEffect(() => {
-    // @ts-ignore
-    if (!window.Lenis) return;
-
-    // @ts-ignore
-    const lenis = new window.Lenis({
-      duration: 1.2,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      direction: 'vertical',
-      gestureDirection: 'vertical',
-      smooth: true,
-      smoothTouch: false, // Keep false for native mobile feel, usually better for UX
-      touchMultiplier: 2,
-      wheelMultiplier: 1,
-    });
-
-    // Bind lenis to window for access in other components if needed
-    // @ts-ignore
-    window.lenis = lenis;
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-      // @ts-ignore
-      window.lenis = null;
+    const handleMouseMove = (event: MouseEvent) => {
+      setMousePosition({
+        x: (event.clientX / window.innerWidth) * 2 - 1,
+        y: -(event.clientY / window.innerHeight) * 2 + 1,
+      });
     };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
   return (
@@ -67,7 +47,7 @@ const App: React.FC = () => {
       <Navbar />
       
       <main className="relative z-10">
-        <Hero />
+        <Hero mousePosition={mousePosition} />
         <Stats />
         <Integrations />
         <InteractivePipeline />

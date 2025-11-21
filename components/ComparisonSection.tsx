@@ -106,8 +106,6 @@ const ComparisonSection: React.FC = () => {
                         <label className="text-sm font-medium text-gray-300">Monthly Interactions</label>
                         <span className="text-gold-400 font-bold font-mono">{interactionVolume.toLocaleString()}</span>
                     </div>
-                    
-                    {/* The style for this input is handled in index.html for cross-browser consistency and premium look */}
                     <input 
                         type="range" 
                         min="1000" 
@@ -115,9 +113,8 @@ const ComparisonSection: React.FC = () => {
                         step="1000"
                         value={interactionVolume}
                         onChange={(e) => setInteractionVolume(parseInt(e.target.value))}
-                        className="w-full"
+                        className="w-full h-2 bg-royal-900 rounded-lg appearance-none cursor-pointer accent-gold-500"
                     />
-                    
                     <div className="flex justify-between text-xs text-gray-500 mt-2">
                         <span>1k</span>
                         <span>50k+</span>
